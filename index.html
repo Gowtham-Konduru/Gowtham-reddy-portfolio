@@ -1,13 +1,532 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gowtham Reddy | Portfolio</title>
-  <meta http-equiv="refresh" content="0; url=Gowtham.portfolio.html">
-  <script>window.location.replace('Gowtham.portfolio.html');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gowtham Reddy | Full Stack Developer &amp; Aspiring AI Engineer</title>
+
+  <!-- SEO & Social Sharing Metadata -->
+  <meta name="description" content="Portfolio of Konduru Gowtham Reddy — Computer Science Engineering (AI) student (2027), Full Stack Developer, and Aspiring AI Engineer with internship experience at Ensar Solutions and Corizo Edutech." />
+  <meta name="keywords" content="Gowtham Reddy, Konduru Gowtham, Full Stack Developer, AI Engineer, Portfolio, React, Python, Java, SQL, Saveetha School of Engineering" />
+  <meta name="author" content="Konduru Gowtham Reddy" />
+  <meta name="theme-color" content="#080B16" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gowtham Reddy | Full Stack Developer &amp; Aspiring AI Engineer" />
+  <meta property="og:description" content="Explore projects, internships, technical skills, education, and certifications of Gowtham Reddy (B.Tech CSE - AI, 2027)." />
+  <meta property="og:image" content="profil.jpeg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gowtham Reddy | Portfolio" />
+  <meta name="twitter:description" content="Full Stack Developer | Aspiring AI Engineer | CS (AI) 2027" />
+  <meta name="twitter:image" content="profil.jpeg" />
+
+  <!-- Custom Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Typography: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Lucide Icons (lightweight vector icons, zero build step) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
 </head>
+
 <body>
-  <p>Redirecting to <a href="Gowtham.portfolio.html">Gowtham Reddy | Portfolio</a>...</p>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-ring">
+        <span class="preloader-initials">GR</span>
+      </div>
+      <div class="preloader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Futuristic Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+  <div id="spotlight" class="spotlight" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Glassmorphism Navigation -->
+  <header id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand" aria-label="Gowtham Reddy Home">
+        <span class="brand-mark">GR</span>
+        <span>Gowtham Reddy</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme">
+          <i data-lucide="sun"></i>
+        </button>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+    <div style="margin-top:auto;display:flex;gap:12px;padding-top:16px;border-top:1px solid var(--border);">
+      <a href="https://github.com/Gowtham2900-sai" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+        <i data-lucide="github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/gowtham-konduru-b50b9a32a/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn">
+        <i data-lucide="linkedin"></i>
+      </a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to 2027 Software Developer Roles</span>
+          </div>
+
+          <p class="hero-intro">Hi, I'm Gowtham Reddy.</p>
+          <h1 class="hero-title">
+            Building Digital Experiences <span class="gradient-text">Through Code.</span>
+          </h1>
+
+          <div class="hero-role-row">
+            <span id="typewriter-text" class="typewriter">Full Stack Developer</span>
+            <span class="caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-description">
+            Full Stack Developer &amp; Aspiring AI Engineer pursuing B.Tech in Computer Science Engineering (AI) at Saveetha School of Engineering. I build responsive web applications and explore Python &amp; machine learning to craft intelligent software solutions.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary magnetic">
+              <i data-lucide="rocket"></i>
+              View My Projects
+            </a>
+            <a href="KONDURU_GOWTHAM resume.pdf" download="KONDURU_GOWTHAM_Resume.pdf" class="btn btn-secondary magnetic">
+              <i data-lucide="download"></i>
+              Download Resume
+            </a>
+            <a href="#contact" class="btn btn-ghost magnetic">
+              <i data-lucide="send"></i>
+              Contact Me
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <span>CONNECT //</span>
+            <a href="https://github.com/Gowtham2900-sai" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub profile">
+              <i data-lucide="github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/gowtham-konduru-b50b9a32a/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn profile">
+              <i data-lucide="linkedin"></i>
+            </a>
+            <a href="mailto:kondurugowtham49@gmail.com" class="icon-btn" aria-label="Send email">
+              <i data-lucide="mail"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div id="portrait-stage" class="portrait-stage">
+            <div class="orbit-ring" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring-2" aria-hidden="true"></div>
+
+            <div class="floating-chip chip-top">
+              <i data-lucide="code-2"></i>
+              <span>Web Dev Intern</span>
+            </div>
+
+            <div class="floating-chip chip-bottom">
+              <i data-lucide="cpu"></i>
+              <span>AI Intern</span>
+            </div>
+
+            <div class="portrait-card">
+              <div class="portrait-inner">
+                <img src="profil.jpeg" alt="Portrait of Gowtham Reddy" />
+                <div class="portrait-overlay">
+                  <div class="portrait-caption">
+                    <strong>Gowtham Reddy</strong>
+                    <span>B.Tech CSE (AI) · 2023–2027</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="scroll-mouse"><span></span></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT ME SECTION
+         ====================================================================== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">Engineering clean interfaces &amp; <span class="gradient-text">intelligent systems.</span></h2>
+          <p class="section-subtitle">
+            Combining full-stack web fundamentals with an academic specialization in Artificial Intelligence.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-photo-card reveal">
+            <div class="about-photo-wrap">
+              <img src="profil.jpeg" alt="Konduru Gowtham Reddy" loading="lazy" />
+            </div>
+            <div id="quick-facts" class="stats-grid"></div>
+          </div>
+
+          <div class="reveal">
+            <p class="about-bio">
+              I'm <strong>Konduru Gowtham Reddy</strong>, a Computer Science Engineering student specializing in <strong>Artificial Intelligence</strong> at Saveetha School of Engineering, Chennai (2023–2027).
+            </p>
+            <p class="about-bio">
+              I enjoy designing responsive, accessible web applications using <strong>HTML, CSS, JavaScript, and React.js</strong>, while strengthening my programming foundations in <strong>Python, Java, and SQL</strong>.
+            </p>
+            <p class="about-bio">
+              Through my internships at <strong>Ensar Solutions Pvt. Ltd.</strong> (Web Development) and <strong>Corizo Edutech Pvt. Ltd.</strong> (Artificial Intelligence), I gained hands-on experience turning ideas into structured frontend interfaces and machine learning workflows.
+            </p>
+
+            <div class="info-grid">
+              <div class="glass-card info-pillar">
+                <div class="info-pillar-icon"><i data-lucide="graduation-cap"></i></div>
+                <h3>Education Focus</h3>
+                <p>B.Tech in CSE (AI) at Saveetha School of Engineering with a strong foundation in DSA, DBMS, and OOP.</p>
+              </div>
+              <div class="glass-card info-pillar">
+                <div class="info-pillar-icon"><i data-lucide="briefcase"></i></div>
+                <h3>Internship Experience</h3>
+                <p>Web Development Intern at Ensar Solutions (4 months) and AI Intern at Corizo Edutech.</p>
+              </div>
+              <div class="glass-card info-pillar">
+                <div class="info-pillar-icon"><i data-lucide="sparkles"></i></div>
+                <h3>Technical Interests</h3>
+                <p>Full-stack engineering, modern UI/UX systems, Python automation, NLP, and applied machine learning.</p>
+              </div>
+              <div class="glass-card info-pillar">
+                <div class="info-pillar-icon"><i data-lucide="target"></i></div>
+                <h3>Career Objective</h3>
+                <p>Seeking a 2027 software developer role in a challenging, collaborative team to build impactful products.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="KONDURU_GOWTHAM resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic">
+                <i data-lucide="file-text"></i>
+                Open Resume PDF
+              </a>
+              <a href="#contact" class="btn btn-secondary">
+                <i data-lucide="message-circle"></i>
+                Let's Connect
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TECHNICAL SKILLS SECTION
+         ====================================================================== -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Technical Arsenal</span>
+          <h2 class="section-title">Skills &amp; <span class="gradient-text">Technologies.</span></h2>
+          <p class="section-subtitle">
+            Core languages, frontend frameworks, databases, and computer science concepts I work with regularly.
+          </p>
+        </div>
+
+        <div id="skills-filters" class="filter-bar reveal" role="tablist" aria-label="Filter skills by category"></div>
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INTERNSHIP EXPERIENCE SECTION
+         ====================================================================== -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Experience</span>
+          <h2 class="section-title">Internship <span class="gradient-text">Timeline.</span></h2>
+          <p class="section-subtitle">
+            Hands-on industry experience across frontend web development and applied artificial intelligence.
+          </p>
+        </div>
+
+        <div id="experience-timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FEATURED PROJECTS SECTION
+         ====================================================================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Featured Work</span>
+          <h2 class="section-title">Selected <span class="gradient-text">Projects.</span></h2>
+          <p class="section-subtitle">
+            A showcase of full-stack, cybersecurity, and AI/ML projects. Click any project to inspect full details and architecture notes.
+          </p>
+        </div>
+
+        <div id="projects-filters" class="filter-bar reveal" role="tablist" aria-label="Filter projects by category"></div>
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EDUCATION SECTION
+         ====================================================================== -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Academic Background</span>
+          <h2 class="section-title">Education <span class="gradient-text">Journey.</span></h2>
+          <p class="section-subtitle">
+            Consistent academic performance across engineering, intermediate, and secondary education.
+          </p>
+        </div>
+
+        <div id="education-timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ACHIEVEMENTS & CERTIFICATIONS SECTION
+         ====================================================================== -->
+    <section id="achievements">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Credentials</span>
+          <h2 class="section-title">Achievements &amp; <span class="gradient-text">Certifications.</span></h2>
+          <p class="section-subtitle">
+            Verified certifications, technical workshops, and internship credentials from my resume.
+          </p>
+        </div>
+
+        <div id="achievements-grid" class="achievements-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT SECTION (Netlify Forms)
+         ====================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Let's build something <span class="gradient-text">remarkable.</span></h2>
+          <p class="section-subtitle">
+            Open to 2027 fresher software developer opportunities, internships, and collaborative projects.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-list reveal">
+            <div class="glass-card contact-item">
+              <div class="contact-item-icon"><i data-lucide="mail"></i></div>
+              <div class="contact-item-text">
+                <span>Email</span>
+                <a href="mailto:kondurugowtham49@gmail.com">kondurugowtham49@gmail.com</a>
+              </div>
+              <button id="copy-email" type="button" class="icon-btn" aria-label="Copy email address" title="Copy email">
+                <i data-lucide="copy"></i>
+              </button>
+            </div>
+
+            <div class="glass-card contact-item">
+              <div class="contact-item-icon"><i data-lucide="phone"></i></div>
+              <div class="contact-item-text">
+                <span>Mobile</span>
+                <a href="tel:+918179034518">+91 8179034518</a>
+              </div>
+            </div>
+
+            <div class="glass-card contact-item">
+              <div class="contact-item-icon"><i data-lucide="map-pin"></i></div>
+              <div class="contact-item-text">
+                <span>Location</span>
+                <p>Tirupati, Andhra Pradesh, India</p>
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://www.linkedin.com/in/gowtham-konduru-b50b9a32a/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex:1;">
+                <i data-lucide="linkedin"></i>
+                LinkedIn
+              </a>
+              <a href="https://github.com/Gowtham2900-sai" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex:1;">
+                <i data-lucide="github"></i>
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <div class="glass-card contact-form-card reveal">
+            <h3>Send a Message</h3>
+            <p>Messages are delivered securely via Netlify Forms.</p>
+
+            <form
+              id="contact-form"
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              novalidate
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <input type="hidden" name="subject" value="New portfolio message from %{formName}" />
+              <p class="sr-only">
+                <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+              </p>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="contact-name">Your Name</label>
+                  <input id="contact-name" name="name" type="text" placeholder="Jane Doe" required autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="contact-email">Email Address</label>
+                  <input id="contact-email" name="email" type="email" placeholder="jane@company.com" required autocomplete="email" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="contact-subject">Subject</label>
+                <input id="contact-subject" name="topic" type="text" placeholder="Opportunity / Collaboration" required />
+              </div>
+
+              <div class="field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" placeholder="Tell me about the role, project, or question..." required></textarea>
+              </div>
+
+              <button id="form-submit" type="submit" class="btn btn-primary magnetic" style="width:100%;">
+                <i data-lucide="send"></i>
+                Send Message
+              </button>
+
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-hero">
+        <span id="modal-category" class="project-cat"></span>
+        <h3 id="modal-title" style="font-family:var(--font-display);font-size:1.7rem;margin:6px 0 4px;"></h3>
+        <p id="modal-subtitle" style="color:var(--cyan);font-size:0.95rem;"></p>
+        <button id="modal-close" type="button" class="icon-btn modal-close" aria-label="Close project details">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-content">
+        <p id="modal-description" style="color:var(--text-secondary);font-size:0.98rem;"></p>
+
+        <h4>Key Features</h4>
+        <ul id="modal-features" class="modal-features"></ul>
+
+        <h4>Technologies Used</h4>
+        <div id="modal-tech" class="tag-row" style="margin-top:8px;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--border);">
+          <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <i data-lucide="github"></i>
+            View on GitHub
+          </a>
+          <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="display:none;">
+            <i data-lucide="external-link"></i>
+            Live Demo
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        © <span id="current-year">2026</span> <strong>Gowtham Reddy</strong>. Crafted with HTML, CSS &amp; JavaScript.
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a href="KONDURU_GOWTHAM resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" type="button" class="back-to-top" aria-label="Back to top">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
+
 </html>
